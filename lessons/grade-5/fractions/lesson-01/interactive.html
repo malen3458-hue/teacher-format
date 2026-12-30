@@ -15,34 +15,10 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 @page{size:A4 portrait;margin:8mm}@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:0;max-width:none}.page{border:0;box-shadow:none;padding:0;border-radius:0}.card{break-inside:avoid}.axis-actions,.key-hint{display:none}.learning-grid{grid-template-columns:1fr 1fr}.cake{max-width:245px}.logo{width:135px}.footer{margin-top:12px}.axis-instructions{grid-template-columns:1fr 1fr}}
 
-/* Two synchronized demonstrations of the same coordinate. */
-.method-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;}
-.method-switch{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--mint-line);border-radius:15px;flex-wrap:wrap;}
-.method-button{border:0;background:transparent;border-radius:11px;padding:7px 12px;font:700 13px/1.3 Inter,Arial,sans-serif;color:var(--accent-deep);white-space:nowrap;}
-.method-button[aria-pressed=true]{background:var(--accent);color:white;}
-.method-button[aria-pressed=false]:hover{background:var(--pastel);}
-.length-control{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent-deep);flex-wrap:wrap;}
-.length-control select{font:700 14px Inter,Arial,sans-serif;color:var(--ink);border:1px solid var(--mint-line);background:#fff;border-radius:11px;padding:7px 9px;min-width:76px;cursor:pointer;}
-.axis-step.is-current{border-color:var(--accent);background:#dcf2f3;box-shadow:0 0 0 1px var(--accent) inset;}
-.axis-model.is-length{height:170px;}
-.axis-model.is-length .tick:not(.end){display:none;}
-.axis-model.is-length .axis-progress,.axis-model.is-length .marker,.axis-model.is-length .marker-label{transition-duration:1.15s;}
-.ruler{position:absolute;left:25px;right:28px;top:111px;height:53px;font-size:12px;color:var(--accent-deep);}
-.ruler-body{height:22px;border:1px solid #8dccd1;border-radius:4px;background:#fff;position:relative;overflow:visible;}
-.ruler-progress{position:absolute;inset:0 auto 0 0;width:var(--progress);background:#c5e8e9;transition:width 1.15s ease;border-radius:2px;}
-.ruler-ticks{position:absolute;inset:0;pointer-events:none;}
-.ruler-tick{position:absolute;top:0;width:1px;height:8px;background:#69878a;transform:translateX(-50%);}
-.ruler-tick.major{height:14px;background:#125f6d;}
-.ruler-pin{position:absolute;left:var(--position);height:22px;top:-1px;width:2px;background:#197d8c;transform:translateX(-50%);transition:left 1.15s ease;}
-.ruler-values{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:700;}
-.ruler-values .reading{text-align:center;background:#fff;border:1px solid #abd7d9;border-radius:8px;padding:2px 8px;white-space:nowrap;color:#125f6d;}
-[hidden]{display:none!important;}
-@media(max-width:720px){.ruler{left:21px;right:21px;}.method-button{padding:7px 8px;font-size:12px;}.method-bar{gap:7px;}.length-control{font-size:12px;}.ruler-values{font-size:11px;}.ruler-values .reading{padding:2px 5px;}}
-@media(prefers-reduced-motion:reduce){.axis-model.is-length .axis-progress,.axis-model.is-length .marker,.axis-model.is-length .marker-label,.ruler-progress,.ruler-pin{transition:none!important;}}
 </style>
-<style>.home-link{display:inline-flex;align-items:center;gap:6px;border:1px solid #c9cfd9;background:white;color:#35435b;text-decoration:none;padding:8px 13px;border-radius:22px;font:700 12px/1.2 Inter,Arial,sans-serif;white-space:nowrap;min-height:36px}.home-link:hover{background:#edf0f5}.home-link:focus-visible{outline:2px solid #697b9a;outline-offset:3px}.back-strip{margin-bottom:10px;}@media print{.home-link,.back-strip{display:none!important}}</style></head>
+<style>.portal-return{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.portal-return a{font:700 13px Inter,Arial,sans-serif;color:#125f6d;text-decoration:none;padding:8px 12px;border:1px solid #8dccd1;border-radius:20px;background:#fff}.portal-return a:hover{background:#edf9fa}@media print{.portal-return{display:none!important}}</style></head>
 <body>
-<main><div class="back-strip"><a class="home-link" href="index.html">← Все материалы</a></div><article class="page">
+<main><article class="page"><nav class="portal-return"><a href="index.html">← Все материалы</a><a href="interactive.pdf" target="_blank" rel="noopener">PDF · статический вид</a></nav>
 <header class="masthead"><div><div class="eyebrow">Интерактив · 5 класс</div><h1>Доли и дроби</h1><p class="subtitle">От кусочка торта до точки на координатной прямой</p></div><div class="logo" aria-label="Учительский формат"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="440 27 118 56" aria-hidden="true"><defs>
 <clipPath id="clip_1">
 <path transform="matrix(1,0,0,-1,0,841.8898)" d="M441.8429 805.5693H548.1185V767.7487H493.2788V763.3994H441.8429Z" clip-rule="evenodd"/>
@@ -71,10 +47,8 @@
 </div>
 <section class="card axis-card" aria-labelledby="axis-title">
   <div class="axis-heading"><div class="section-title"><span class="section-no" aria-hidden="true">3</span><h2 id="axis-title">Отложи дробь на прямой</h2></div><div class="axis-actions"><button class="action primary" id="animate" type="button">Показать по шагам</button></div></div>
-  <div class="method-bar"><div class="method-switch" role="group" aria-label="Способ изображения дроби"><button class="method-button" id="method-divisions" type="button" aria-pressed="true">Способ 1 · По делениям</button><button class="method-button" id="method-length" type="button" aria-pressed="false">Способ 2 · По длине</button></div><label class="length-control" id="length-control" hidden>Единичный отрезок <select id="unit-length" aria-label="Длина единичного отрезка в сантиметрах"></select></label></div>
   <div class="axis-instructions" id="division-steps"><p class="axis-step"><span class="mini-num">1</span><span>Раздели единичный отрезок на <strong id="divide-amount">4 равные части</strong> (по знаменателю).</span></p><p class="axis-step"><span class="mini-num">2</span><span>Отсчитай от 0 вправо <strong id="count-amount">3 деления</strong> (по числителю).</span></p></div>
-  <div class="axis-instructions" id="length-steps" hidden><p class="axis-step" id="length-step-one"><span class="mini-num">1</span><span>Найди длину одной доли:<br><strong id="length-calc-one">8 : 4 = 2 см</strong></span></p><p class="axis-step" id="length-step-two"><span class="mini-num">2</span><span>Найди нужное расстояние и отмерь его от 0 вправо:<br><strong id="length-calc-two">2 · 3 = 6 см</strong></span></p></div>
-  <div class="axis-model" id="axis-model" aria-label="Координатная прямая"><div class="axis-track"><div class="axis-progress"></div><div class="ticks" id="ticks"></div><span class="axis-end zero">0</span><span class="axis-end one">1</span><span class="marker" aria-hidden="true"></span><div class="marker-label" id="marker-label" aria-hidden="true"><span class="fraction"><span class="top" id="point-n">3</span><span class="bottom" id="point-d">4</span></span></div></div><div class="ruler" id="ruler" hidden aria-label="Схематическая линейка в сантиметрах"><div class="ruler-body"><div class="ruler-progress" aria-hidden="true"></div><div class="ruler-ticks" id="ruler-ticks" aria-hidden="true"></div><div class="ruler-pin" aria-hidden="true"></div></div><div class="ruler-values"><span>0 см</span><span class="reading" id="ruler-reading">От 0: 6 см</span><span id="ruler-end">8 см</span></div></div></div>
+  <div class="axis-model" id="axis-model" aria-label="Координатная прямая"><div class="axis-track"><div class="axis-progress"></div><div class="ticks" id="ticks"></div><span class="axis-end zero">0</span><span class="axis-end one">1</span><span class="marker" aria-hidden="true"></span><div class="marker-label" id="marker-label" aria-hidden="true"><span class="fraction"><span class="top" id="point-n">3</span><span class="bottom" id="point-d">4</span></span></div></div></div>
   <div class="axis-bottom"><strong id="axis-status" aria-live="polite">Дробь отмечена на прямой.</strong><span class="key-hint" id="axis-hint">Можно нажать на штрих — дробь изменится.</span></div>
 </section>
 <footer class="footer"><span class="brand-mini">Учительский формат</span><span>Доли и дроби · 5 класс</span></footer>
@@ -82,7 +56,7 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const state={d:4,selected:new Set([0,1,2]),shown:3,playing:false,timer:null,token:0,method:"divisions",factor:2};
+const state={d:4,selected:new Set([0,1,2]),shown:3,playing:false,timer:null,token:0};
 const ns='http://www.w3.org/2000/svg';
 const current=()=>state.selected.size;
 function plural(n,one,few,many){const a=Math.abs(n)%100,b=a%10;return a>=11&&a<=14?many:b===1?one:b>=2&&b<=4?few:many;}
@@ -94,21 +68,7 @@ function numToFraction(n,d){return `${n}/${d}`;}
 function makeSVG(name,attrs={},parent){const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(parent)parent.appendChild(e);return e;}
 function makeDenomButtons(){const p=$('denom-picker');for(let d=2;d<=12;d++){const b=document.createElement('button');b.type='button';b.textContent=d;b.dataset.denominator=d;b.setAttribute('aria-label',`Разделить торт на ${partPhrase(d)}`);b.setAttribute('aria-pressed','false');p.appendChild(b);}}
 function setCount(n){const k=Math.max(0,Math.min(state.d,n));while(current()<k){for(let i=0;i<state.d;i++){if(!state.selected.has(i)){state.selected.add(i);break;}}}while(current()>k){state.selected.delete(Math.max(...state.selected));}}
-function highlightLengthStep(step){$('length-step-one').classList.toggle('is-current',step===1);$('length-step-two').classList.toggle('is-current',step===2);}
-function stopAnimation(){state.token++;if(state.timer!==null)clearTimeout(state.timer);state.timer=null;state.playing=false;$('animate').disabled=false;$('animate').textContent='Показать по шагам';highlightLengthStep(0);}
-function unitLength(){return state.d*state.factor;}
-function distanceTo(n){return n*state.factor;}
-function changeMethod(method){if(method!=='divisions'&&method!=='length')return;stopAnimation();state.method=method;render();}
-function changeLength(factor){if(![1,2,3,4].includes(factor))return;stopAnimation();state.factor=factor;render();}
-function renderLength(){const active=state.method==='length',d=state.d,n=current(),L=unitLength(),f=state.factor;
-  $('method-divisions').setAttribute('aria-pressed',String(!active));$('method-length').setAttribute('aria-pressed',String(active));
-  $('division-steps').hidden=active;$('length-steps').hidden=!active;$('length-control').hidden=!active;$('ruler').hidden=!active;$('axis-model').classList.toggle('is-length',active);
-  $('axis-hint').textContent=active?'Схема не в масштабе. Выбери длину или измени дробь на торте.':'Можно нажать на штрих — дробь изменится.';
-  const select=$('unit-length');if(select.dataset.denominator!==String(d)){select.replaceChildren();for(const k of [1,2,3,4]){const opt=document.createElement('option');opt.value=String(k);opt.textContent=`${d*k} см`;select.appendChild(opt);}select.dataset.denominator=String(d);}select.value=String(f);
-  $('length-calc-one').textContent=`${L} : ${d} = ${f} см`;$('length-calc-two').textContent=`${f} · ${n} = ${distanceTo(n)} см`;$('ruler-end').textContent=`${L} см`;
-  const ticks=$('ruler-ticks');if(ticks.dataset.length!==String(L)){ticks.replaceChildren();for(let i=0;i<=L;i++){const t=document.createElement('span');t.className='ruler-tick'+(i===0||i===L||i%5===0?' major':'');t.style.left=`${100*i/L}%`;t.setAttribute('aria-hidden','true');ticks.appendChild(t);}ticks.dataset.length=String(L);}
-  if(active)$('axis-model').setAttribute('aria-label',`Координата ${numToFraction(n,d)}. Единичный отрезок ${L} см, расстояние от нуля ${distanceTo(n)} см.`);
-}
+function stopAnimation(){state.token++;if(state.timer!==null)clearTimeout(state.timer);state.timer=null;state.playing=false;$('animate').disabled=false;$('animate').textContent='Показать по шагам';}
 function updateSelection(n){stopAnimation();setCount(n);render();}
 function changeDenom(d){if(!Number.isInteger(d)||d<2||d>12)return;stopAnimation();const n=Math.min(current(),d);state.d=d;state.selected=new Set(Array.from({length:n},(_,i)=>i));render();}
 function toggleSlice(i){if(!Number.isInteger(i)||i<0||i>=state.d)return;stopAnimation();if(state.selected.has(i))state.selected.delete(i);else state.selected.add(i);render();}
@@ -129,19 +89,13 @@ function renderCake(){const cake=$('cake'),focus=document.activeElement,focusIdx
   if(focusIdx!==null&&focusIdx!==undefined){const next=cake.querySelector(`[data-slice="${focusIdx}"]`);if(next)next.focus({preventScroll:true});}
 }
 function renderTicks(){const root=$('ticks'),focus=document.activeElement,focusTick=focus&&focus.dataset&&focus.dataset.tick;root.replaceChildren();for(let i=0;i<=state.d;i++){const b=document.createElement('button');b.type='button';b.className='tick'+(i===0||i===state.d?' end':'');b.style.left=`${100*i/state.d}%`;b.dataset.tick=i;b.setAttribute('aria-label',`Отметить ${numToFraction(i,state.d)}`);root.appendChild(b);}if(focusTick!==undefined){const b=root.querySelector(`[data-tick="${focusTick}"]`);if(b)b.focus({preventScroll:true});}}
-function setPoint(n){state.shown=n;const model=$('axis-model'),p=`${100*n/state.d}%`;model.style.setProperty('--progress',p);model.style.setProperty('--position',p);$('point-n').textContent=n;$('point-d').textContent=state.d;$('ruler-reading').textContent=`От 0: ${distanceTo(n)} см`;for(const b of $('ticks').children)b.classList.toggle('passed',Number(b.dataset.tick)<=n);}
+function setPoint(n){state.shown=n;const model=$('axis-model'),p=`${100*n/state.d}%`;model.style.setProperty('--progress',p);model.style.setProperty('--position',p);$('point-n').textContent=n;$('point-d').textContent=state.d;for(const b of $('ticks').children)b.classList.toggle('passed',Number(b.dataset.tick)<=n);}
 function updateText(){const n=current(),d=state.d;$('numerator-value').textContent=n;$('denominator-value').textContent=d;$('fraction').setAttribute('aria-label',`${n} из ${d} равных частей`);$('count').textContent=n;$('minus').disabled=n===0;$('plus').disabled=n===d;$('divide-amount').textContent=partPhrase(d);$('count-amount').textContent=divisionPhrase(n);$('axis-model').setAttribute('aria-label',`Единичный отрезок разделён на ${partPhrase(d)}, точка ${numToFraction(n,d)}`);$('summary').textContent=n===0?`Не взяли ни одной из ${d} частей.`:n===d?`Взяли все ${d} равных частей — целый торт.`:`Взяли ${n} ${plural(n,'часть','части','частей')} из ${d} равных частей.`;for(const b of $('denom-picker').children)b.setAttribute('aria-pressed',String(Number(b.dataset.denominator)===d));}
-function completeMessage(){const n=current(),d=state.d;if(state.method==='length')return `От 0 до точки — ${distanceTo(n)} см. Координата ${numToFraction(n,d)}.`;return n===0?'Точка совпадает с нулём.':n===d?'Точка совпадает с единицей.':`От 0 отсчитали ${divisionPhrase(n)} из ${d}.`;}
-function render(){updateText();renderLength();renderCake();renderTicks();setPoint(current());$('axis-status').textContent=completeMessage();}
-function finishAnimation(){state.timer=null;state.playing=false;$('animate').disabled=false;$('animate').textContent='Показать по шагам';highlightLengthStep(0);$('axis-status').textContent=completeMessage();}
-function animateLength(){const n=current(),d=state.d,L=unitLength(),f=state.factor,token=state.token;function after(delay,fn){state.timer=setTimeout(()=>{if(token===state.token)fn();},delay);}
-  $('axis-status').textContent=`Единичный отрезок — ${L} см.`;
-  after(1500,()=>{highlightLengthStep(1);$('axis-status').textContent=`Одна доля: ${L} : ${d} = ${f} см.`;
-    after(1700,()=>{highlightLengthStep(2);$('axis-status').textContent=`Нужная длина: ${f} · ${n} = ${distanceTo(n)} см.`;
-      after(1700,()=>{$('axis-status').textContent=`Отмеряем ${distanceTo(n)} см от 0 вправо.`;setPoint(n);after(1500,finishAnimation);});});});
-}
-function animate(){stopAnimation();const n=current(),d=state.d;const token=state.token;state.playing=true;$('animate').disabled=true;$('animate').textContent='Показываем…';setPoint(0);if(state.method==='length'){animateLength();return;}$('axis-status').textContent=`Разделили отрезок на ${partPhrase(d)}.`;let k=0;const next=()=>{if(token!==state.token)return;if(k>=n){state.timer=null;state.playing=false;$('animate').disabled=false;$('animate').textContent='Показать по шагам';$('axis-status').textContent=completeMessage();return;}k++;setPoint(k);$('axis-status').textContent=`Отсчитываем деления: ${k} из ${n}.`;state.timer=setTimeout(next,1300);};state.timer=setTimeout(next,1500);}
-function init(){makeDenomButtons();$('denom-picker').addEventListener('click',e=>{const b=e.target.closest('button[data-denominator]');if(b)changeDenom(Number(b.dataset.denominator));});$('cake').addEventListener('click',e=>{const el=e.target.closest('[data-slice]');if(el)toggleSlice(Number(el.getAttribute('data-slice')));});$('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-slice]');if(el){e.preventDefault();toggleSlice(Number(el.getAttribute('data-slice')));}}});$('ticks').addEventListener('click',e=>{const el=e.target.closest('button[data-tick]');if(el)updateSelection(Number(el.dataset.tick));});$('minus').addEventListener('click',()=>updateSelection(current()-1));$('plus').addEventListener('click',()=>updateSelection(current()+1));$('animate').addEventListener('click',animate);$('method-divisions').addEventListener('click',()=>changeMethod('divisions'));$('method-length').addEventListener('click',()=>changeMethod('length'));$('unit-length').addEventListener('change',e=>changeLength(Number(e.target.value)));render();}
+function completeMessage(){const n=current(),d=state.d;return n===0?'Точка совпадает с нулём.':n===d?'Точка совпадает с единицей.':`От 0 отсчитали ${divisionPhrase(n)} из ${d}.`;}
+function render(){updateText();renderCake();renderTicks();setPoint(current());$('axis-status').textContent=completeMessage();}
+function finishAnimation(){state.timer=null;state.playing=false;$('animate').disabled=false;$('animate').textContent='Показать по шагам';$('axis-status').textContent=completeMessage();}
+function animate(){stopAnimation();const n=current(),d=state.d;const token=state.token;state.playing=true;$('animate').disabled=true;$('animate').textContent='Показываем…';setPoint(0);$('axis-status').textContent=`Разделили отрезок на ${partPhrase(d)}.`;let k=0;const next=()=>{if(token!==state.token)return;if(k>=n){state.timer=null;state.playing=false;$('animate').disabled=false;$('animate').textContent='Показать по шагам';$('axis-status').textContent=completeMessage();return;}k++;setPoint(k);$('axis-status').textContent=`Отсчитываем деления: ${k} из ${n}.`;state.timer=setTimeout(next,1300);};state.timer=setTimeout(next,1500);}
+function init(){makeDenomButtons();$('denom-picker').addEventListener('click',e=>{const b=e.target.closest('button[data-denominator]');if(b)changeDenom(Number(b.dataset.denominator));});$('cake').addEventListener('click',e=>{const el=e.target.closest('[data-slice]');if(el)toggleSlice(Number(el.getAttribute('data-slice')));});$('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-slice]');if(el){e.preventDefault();toggleSlice(Number(el.getAttribute('data-slice')));}}});$('ticks').addEventListener('click',e=>{const el=e.target.closest('button[data-tick]');if(el)updateSelection(Number(el.dataset.tick));});$('minus').addEventListener('click',()=>updateSelection(current()-1));$('plus').addEventListener('click',()=>updateSelection(current()+1));$('animate').addEventListener('click',animate);render();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 </script>
 </body>
