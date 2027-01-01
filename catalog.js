@@ -6,4 +6,5 @@
 window.TEACHER_CATALOG = [
   {grade:5, topicId:"fractions", topic:"Обыкновенные дроби", lesson:1, title:"Доли и дроби", subtitle:"Изображение дробей на координатной (числовой) прямой", materials:["interactive","memo","worksheet","homework","lesson"], pdfs:["interactive","memo","worksheet","homework","lesson"]},
   {grade:5, topicId:"fractions", topic:"Обыкновенные дроби", lesson:2, title:"Применение понятия дроби при решении задач", subtitle:"Нахождение части от целого, целого по его части и дроби", materials:["interactive","memo","worksheet","homework","lesson"], pdfs:["interactive","memo","worksheet","homework","lesson"]},
+  {grade:5, topicId:"fractions", topic:"Обыкновенные дроби", lesson:3, title:"Равные дроби с разными знаменателями", subtitle:"Равные части целого и точки на координатной прямой", materials:["interactive","memo","worksheet","homework","lesson"], pdfs:["interactive","memo","worksheet","homework","lesson"]},
 ];
